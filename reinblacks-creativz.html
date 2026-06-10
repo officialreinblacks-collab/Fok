@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reinblacks Creativz – Premium Creativity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────── */
+:root {
+  --bg:          #0a0a0a;
+  --surface:     #141414;
+  --card:        #1c1c1c;
+  --card-hover:  #242424;
+  --red:         #e50914;
+  --red-dim:     #b0060f;
+  --red-glow:    rgba(229,9,20,.35);
+  --white:       #ffffff;
+  --muted:       #999;
+  --border:      rgba(255,255,255,.08);
+  --font-display:'Bebas Neue', sans-serif;
+  --font-body:   'Inter', sans-serif;
+  --nav-h:       68px;
+}
+
+/* ─── RESET ──────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--white);font-family:var(--font-body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+ul{list-style:none}
+
+/* ─── SCROLLBAR ───────────────────────────────────────── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+
+/* ─── ANNOUNCEMENT BAR ───────────────────────────────── */
+.announce{
+  background:var(--red);
+  text-align:center;
+  padding:9px 16px;
+  font-size:.8rem;
+  font-weight:600;
+  letter-spacing:.05em;
+  position:relative;
+  z-index:200;
+}
+
+/* ─── NAV ─────────────────────────────────────────────── */
+.nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  height:var(--nav-h);
+  display:flex;
+  align-items:center;
+  padding:0 4%;
+  gap:24px;
+  background:linear-gradient(to bottom,rgba(10,10,10,.98),rgba(10,10,10,.85));
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  transition:background .3s;
+}
+.nav-brand{display:flex;flex-direction:column;line-height:1;flex-shrink:0}
+.nav-brand .logo{font-family:var(--font-display);font-size:1.7rem;color:var(--red);letter-spacing:.04em;line-height:1}
+.nav-brand .tagline{font-size:.6rem;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+
+.nav-links{display:flex;gap:28px;margin-left:12px}
+.nav-links a{font-size:.82rem;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.03em;transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--white)}
+
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+
+/* search */
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-toggle{background:none;border:none;color:var(--muted);display:flex;align-items:center;padding:4px;transition:color .2s}
+.search-toggle:hover{color:var(--white)}
+.search-input{
+  width:0;overflow:hidden;opacity:0;
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--border);
+  border-radius:4px;
+  color:var(--white);
+  padding:6px 10px;
+  font-size:.82rem;
+  font-family:var(--font-body);
+  transition:width .3s,opacity .3s,padding .3s;
+}
+.search-input.open{width:200px;opacity:1}
+.search-input::placeholder{color:var(--muted)}
+.search-input:focus{outline:1px solid var(--red)}
+
+.profile-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--red),#ff5a5f);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;letter-spacing:.05em;flex-shrink:0;
+}
+
+/* hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* mobile drawer */
+.mobile-menu{
+  display:none;
+  position:fixed;top:calc(var(--nav-h) + 38px);left:0;right:0;
+  background:rgba(12,12,12,.97);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:20px 24px 28px;
+  z-index:99;
+  flex-direction:column;gap:16px;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:1rem;font-weight:500;color:rgba(255,255,255,.85);padding:4px 0;border-bottom:1px solid var(--border)}
+.mobile-menu a:last-child{border:none}
+
+/* ─── HERO ────────────────────────────────────────────── */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;align-items:flex-end;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600&q=80') center/cover no-repeat;
+  transform:scale(1.04);
+  animation:heroZoom 18s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{from{transform:scale(1.04)}to{transform:scale(1.12)}}
+
+/* film-grain texture – the signature element */
+.hero-grain{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events:none;opacity:.55;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to right, rgba(10,10,10,.92) 35%, rgba(10,10,10,.2) 70%, transparent 100%),
+    linear-gradient(to top, rgba(10,10,10,.95) 0%, transparent 50%);
+}
+/* red spotlight sweep */
+.hero-spotlight{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 70% at 70% 40%, var(--red-glow) 0%, transparent 65%);
+  opacity:0;
+  animation:spotlight 8s 1.5s ease-in-out infinite alternate;
+}
+@keyframes spotlight{0%{opacity:0;transform:translateX(6%)}100%{opacity:.6;transform:translateX(-4%)}}
+
+.hero-content{
+  position:relative;
+  padding:0 6% 100px;
+  max-width:640px;
+  opacity:0;
+  transform:translateY(32px);
+  animation:heroIn .9s .4s forwards ease-out;
+}
+@keyframes heroIn{to{opacity:1;transform:translateY(0)}}
+
+.hero-badge{
+  display:inline-block;
+  background:var(--red);
+  color:var(--white);
+  font-size:.68rem;font-weight:700;letter-spacing:.14em;
+  padding:4px 12px;border-radius:3px;
+  text-transform:uppercase;margin-bottom:16px;
+}
+.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(3.2rem,8vw,7rem);
+  line-height:.95;
+  letter-spacing:.03em;
+  text-shadow:0 4px 30px rgba(0,0,0,.7);
+  margin-bottom:8px;
+}
+.hero-subtitle{
+  font-size:clamp(.9rem,1.4vw,1.1rem);
+  color:var(--red);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom:18px;
+}
+.hero-desc{
+  font-size:clamp(.82rem,1.1vw,.95rem);
+  color:rgba(255,255,255,.72);
+  line-height:1.65;
+  max-width:480px;
+  margin-bottom:32px;
+}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;
+  border-radius:5px;
+  font-size:.88rem;font-weight:700;letter-spacing:.06em;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{
+  background:var(--red);color:var(--white);
+  box-shadow:0 0 24px var(--red-glow);
+}
+.btn-primary:hover{background:#ff1a27;box-shadow:0 0 36px var(--red-glow)}
+.btn-secondary{
+  background:rgba(255,255,255,.12);color:var(--white);
+  border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);
+}
+.btn-secondary:hover{background:rgba(255,255,255,.22)}
+
+/* scroll indicator */
+.hero-scroll{
+  position:absolute;bottom:32px;right:6%;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  opacity:.5;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  animation:bounce 2s infinite;
+}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.hero-scroll svg{width:18px;height:18px}
+
+/* ─── CONTENT AREA ────────────────────────────────────── */
+.content{background:var(--bg);position:relative;z-index:1;padding-top:10px}
+
+/* ─── SECTION ROW ─────────────────────────────────────── */
+.row{padding:36px 0 24px}
+.row-header{
+  display:flex;align-items:baseline;gap:14px;
+  padding:0 4%;margin-bottom:16px;
+}
+.row-title{
+  font-family:var(--font-display);
+  font-size:clamp(1.3rem,2.5vw,1.8rem);
+  letter-spacing:.04em;
+}
+.row-explore{
+  font-size:.75rem;color:var(--red);font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  display:flex;align-items:center;gap:4px;
+  transition:gap .2s;
+}
+.row-explore:hover{gap:8px}
+
+.slider-wrap{
+  position:relative;
+  padding:0 4%;
+  overflow:hidden;
+}
+.slider{
+  display:flex;gap:12px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding-bottom:8px;
+}
+.slider::-webkit-scrollbar{display:none}
+
+/* ─── MOVIE CARD ─────────────────────────────────────── */
+.card{
+  position:relative;
+  flex:0 0 auto;
+  width:clamp(140px,18vw,220px);
+  border-radius:8px;
+  overflow:hidden;
+  scroll-snap-align:start;
+  cursor:pointer;
+  background:var(--card);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s;
+}
+.card:hover{
+  transform:scale(1.07) translateY(-4px);
+  box-shadow:0 16px 48px rgba(0,0,0,.7),0 0 0 1px rgba(229,9,20,.3);
+  z-index:2;
+}
+.card-thumb{
+  aspect-ratio:2/3;
+  position:relative;overflow:hidden;
+}
+.card-thumb img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .4s ease;
+}
+.card:hover .card-thumb img{transform:scale(1.06)}
+
+.card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 50%);
+  opacity:0;transition:opacity .28s;
+  display:flex;align-items:center;justify-content:center;
+}
+.card:hover .card-overlay{opacity:1}
+.play-icon{
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(229,9,20,.9);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid rgba(255,255,255,.3);
+  transform:scale(.7);transition:transform .28s;
+}
+.card:hover .play-icon{transform:scale(1)}
+.play-icon svg{margin-left:3px}
+
+.coming-badge{
+  position:absolute;top:8px;left:8px;
+  background:var(--red);color:var(--white);
+  font-size:.58rem;font-weight:800;letter-spacing:.1em;
+  padding:3px 7px;border-radius:3px;text-transform:uppercase;
+  z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+
+.card-info{padding:10px 10px 12px}
+.card-title{
+  font-size:.8rem;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  margin-bottom:4px;
+}
+.card-meta{font-size:.68rem;color:var(--muted)}
+
+/* slider arrow btns */
+.arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  z-index:5;
+  background:rgba(10,10,10,.8);backdrop-filter:blur(8px);
+  border:1px solid var(--border);
+  color:var(--white);
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .2s;
+  opacity:0;pointer-events:none;
+}
+.slider-wrap:hover .arrow{opacity:1;pointer-events:auto}
+.arrow:hover{background:var(--red);transform:translateY(-50%) scale(1.08)}
+.arrow-left{left:8px}
+.arrow-right{right:8px}
+
+/* ─── ORIGINALS SECTION ──────────────────────────────── */
+.originals{
+  margin:40px 4%;
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+  min-height:260px;
+  display:flex;align-items:center;
+}
+.originals-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1400&q=75') center/cover no-repeat;
+  filter:brightness(.35);
+}
+.originals-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(229,9,20,.3) 0%,rgba(10,10,10,.8) 100%);
+}
+.originals-content{
+  position:relative;padding:40px;
+  max-width:550px;
+}
+.originals-eyebrow{
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);font-weight:700;margin-bottom:10px;
+}
+.originals-title{
+  font-family:var(--font-display);
+  font-size:clamp(2rem,4vw,3.2rem);
+  line-height:1;margin-bottom:14px;
+}
+.originals-desc{
+  font-size:.85rem;color:rgba(255,255,255,.7);
+  line-height:1.6;margin-bottom:22px;max-width:400px;
+}
+
+/* ─── SEARCH RESULTS ─────────────────────────────────── */
+.search-results-section{
+  display:none;padding:0 4% 40px;
+}
+.search-results-section.active{display:block}
+.search-results-title{
+  font-family:var(--font-display);font-size:1.4rem;
+  letter-spacing:.04em;margin-bottom:16px;
+  color:var(--muted);
+}
+.search-results-title span{color:var(--white)}
+.search-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:12px;
+}
+.no-results{
+  padding:40px 0;text-align:center;
+  color:var(--muted);font-size:.9rem;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+footer{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  padding:56px 4% 32px;
+  margin-top:60px;
+}
+.footer-top{
+  display:flex;flex-wrap:wrap;gap:40px;
+  margin-bottom:40px;
+}
+.footer-brand{flex:1 1 220px}
+.footer-brand .logo{
+  font-family:var(--font-display);font-size:2rem;
+  color:var(--red);letter-spacing:.04em;
+}
+.footer-brand .tagline{
+  font-size:.68rem;letter-spacing:.15em;
+  color:var(--muted);text-transform:uppercase;margin-top:3px;
+}
+.footer-brand p{
+  margin-top:14px;font-size:.8rem;
+  color:rgba(255,255,255,.5);line-height:1.6;max-width:280px;
+}
+.footer-col{flex:1 1 140px}
+.footer-col h4{
+  font-size:.72rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);
+  margin-bottom:14px;
+}
+.footer-col a{
+  display:block;font-size:.82rem;
+  color:rgba(255,255,255,.6);margin-bottom:10px;
+  transition:color .2s;
+}
+.footer-col a:hover{color:var(--red)}
+.footer-bottom{
+  border-top:1px solid var(--border);padding-top:22px;
+  display:flex;flex-wrap:wrap;gap:12px;
+  align-items:center;justify-content:space-between;
+}
+.footer-bottom p{font-size:.75rem;color:rgba(255,255,255,.35)}
+.footer-bottom .socials{display:flex;gap:14px}
+.socials a{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:.75rem;
+  transition:border-color .2s,color .2s;
+}
+.socials a:hover{border-color:var(--red);color:var(--red)}
+
+/* ─── LOADING OVERLAY ────────────────────────────────── */
+.loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  transition:opacity .5s;
+}
+.loader.hidden{opacity:0;pointer-events:none}
+.loader-logo{
+  font-family:var(--font-display);font-size:2.8rem;
+  color:var(--red);letter-spacing:.06em;
+  animation:pulse 1.2s infinite alternate;
+}
+@keyframes pulse{from{opacity:.4}to{opacity:1}}
+.loader-bar{width:180px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.loader-progress{height:100%;background:var(--red);border-radius:2px;animation:progress 1.2s ease-out forwards}
+@keyframes progress{from{width:0}to{width:100%}}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:640px){
+  .hero-content{padding:0 5% 80px}
+  .originals-content{padding:28px}
+  .footer-top{gap:24px}
+  .search-input.open{width:150px}
+}
+@media(max-width:420px){
+  .card{width:clamp(120px,42vw,165px)}
+}
+
+/* ─── UTILS ───────────────────────────────────────────── */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-logo">REINBLACKS</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce" role="banner">
+  🎬 &nbsp;New Episodes Available Every Friday — Stay Tuned for Exclusive Content
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-brand" aria-label="Reinblacks Creativz home">
+    <span class="logo">Reinblacks Creativz</span>
+    <span class="tagline">Premium Creativity</span>
+  </a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="#action">Action</a></li>
+    <li><a href="#romance">Romance</a></li>
+    <li><a href="#lifestyle">Lifestyle</a></li>
+    <li><a href="#originals">Originals</a></li>
+    <li><a href="#trending">Trending</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="search-wrap" role="search">
+      <button class="search-toggle" id="searchToggle" aria-label="Toggle search" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search titles…" aria-label="Search movies">
+    </div>
+    <div class="profile-btn" title="My Profile" aria-label="Profile menu">RC</div>
+    <button class="hamburger" id="hamburger" aria-label="Open mobile menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+  <a href="#action" onclick="closeMobile()">Action Movies</a>
+  <a href="#romance" onclick="closeMobile()">Romance &amp; Love</a>
+  <a href="#lifestyle" onclick="closeMobile()">Lifestyle &amp; Reality</a>
+  <a href="#originals" onclick="closeMobile()">Originals</a>
+  <a href="#trending" onclick="closeMobile()">Trending</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" aria-label="Featured content">
+  <div class="hero-bg"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-spotlight" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <span class="hero-badge">🎬 Featured Original</span>
+    <h1 class="hero-title">Reinblacks<br>Creativz</h1>
+    <p class="hero-subtitle">Premium Creativity</p>
+    <p class="hero-desc">Watch premium short movies, action-packed adventures, romantic stories, lifestyle documentaries, reality experiences, and exclusive original content crafted with creativity and passion.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Watch Now
+      </button>
+      <button class="btn btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        More Info
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="content">
+
+  <!-- SEARCH RESULTS -->
+  <section class="search-results-section" id="searchResultsSection" aria-live="polite">
+    <h2 class="search-results-title">Results for "<span id="searchQuery"></span>"</h2>
+    <div class="search-grid" id="searchGrid"></div>
+  </section>
+
+  <!-- TRENDING THIS WEEK -->
+  <section class="row" id="trending" aria-label="Trending this week">
+    <div class="row-header">
+      <h2 class="row-title">🔥 Trending This Week</h2>
+      <a href="#" class="row-explore">Explore All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="slider-wrap">
+      <button class="arrow arrow-left" aria-label="Scroll left" onclick="scroll(this,-1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="slider" id="slider-trending"></div>
+      <button class="arrow arrow-right" aria-label="Scroll right" onclick="scroll(this,1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ACTION MOVIES -->
+  <section class="row" id="action" aria-label="Action movies">
+    <div class="row-header">
+      <h2 class="row-title">⚡ Action Movies</h2>
+      <a href="#" class="row-explore">Explore All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="slider-wrap">
+      <button class="arrow arrow-left" aria-label="Scroll left" onclick="scroll(this,-1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="slider" id="slider-action"></div>
+      <button class="arrow arrow-right" aria-label="Scroll right" onclick="scroll(this,1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ROMANCE & LOVE -->
+  <section class="row" id="romance" aria-label="Romance and love">
+    <div class="row-header">
+      <h2 class="row-title">💘 Romance &amp; Love</h2>
+      <a href="#" class="row-explore">Explore All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="slider-wrap">
+      <button class="arrow arrow-left" aria-label="Scroll left" onclick="scroll(this,-1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="slider" id="slider-romance"></div>
+      <button class="arrow arrow-right" aria-label="Scroll right" onclick="scroll(this,1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- LIFESTYLE & REALITY -->
+  <section class="row" id="lifestyle" aria-label="Lifestyle and reality">
+    <div class="row-header">
+      <h2 class="row-title">🌿 Lifestyle &amp; Reality</h2>
+      <a href="#" class="row-explore">Explore All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="slider-wrap">
+      <button class="arrow arrow-left" aria-label="Scroll left" onclick="scroll(this,-1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="slider" id="slider-lifestyle"></div>
+      <button class="arrow arrow-right" aria-label="Scroll right" onclick="scroll(this,1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- REINBLACKS ORIGINALS BANNER -->
+  <div class="originals" id="originals">
+    <div class="originals-bg"></div>
+    <div class="originals-overlay"></div>
+    <div class="originals-content">
+      <p class="originals-eyebrow">✦ Exclusive</p>
+      <h2 class="originals-title">Reinblacks<br>Originals</h2>
+      <p class="originals-desc">Boundary-pushing stories told through a uniquely African lens — only on Reinblacks Creativz.</p>
+      <button class="btn btn-primary">Browse Originals</button>
+    </div>
+  </div>
+
+  <!-- RECENTLY ADDED -->
+  <section class="row" aria-label="Recently added">
+    <div class="row-header">
+      <h2 class="row-title">🆕 Recently Added</h2>
+      <a href="#" class="row-explore">Explore All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="slider-wrap">
+      <button class="arrow arrow-left" aria-label="Scroll left" onclick="scroll(this,-1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="slider" id="slider-recent"></div>
+      <button class="arrow arrow-right" aria-label="Scroll right" onclick="scroll(this,1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Reinblacks Creativz</div>
+      <div class="tagline">Premium Creativity</div>
+      <p>Africa's premier AI-powered creative studio — short films, ads, visual stories, and exclusive original content.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="#">About Us</a>
+      <a href="#">How It Works</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+    </div>
+    <div class="footer-col">
+      <h4>Content</h4>
+      <a href="#action">Action</a>
+      <a href="#romance">Romance</a>
+      <a href="#lifestyle">Lifestyle</a>
+      <a href="#originals">Originals</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+      <a href="#">Cookie Settings</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Reinblacks Creativz. All Rights Reserved.</p>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="TikTok">TK</a>
+      <a href="#" aria-label="YouTube">YT</a>
+      <a href="#" aria-label="WhatsApp">WA</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   DATA — swap thumbnails & titles here when ready
+═══════════════════════════════════════════════════ */
+const PLACEHOLDER_IMGS = [
+  'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400&q=70',
+  'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400&q=70',
+  'https://images.unsplash.com/photo-1513106580091-1d82408b8cd6?w=400&q=70',
+  'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&q=70',
+  'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&q=70',
+  'https://images.unsplash.com/photo-1533928298208-27ff66555d8d?w=400&q=70',
+  'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&q=70',
+  'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=70',
+  'https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=400&q=70',
+  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=70',
+];
+
+const MOVIES = {
+  trending: [
+    {title:'Shadow Protocol',genre:'Action · Thriller',img:0},
+    {title:'Nairobi Nights',genre:'Drama · Romance',img:1},
+    {title:'Frequency',genre:'Sci-Fi · Mystery',img:2},
+    {title:'The Last Signal',genre:'Thriller',img:3},
+    {title:'Pulse',genre:'Action · Drama',img:4},
+    {title:'Ember',genre:'Romance',img:5},
+    {title:'Untamed',genre:'Lifestyle',img:6},
+    {title:'Zenith',genre:'Documentary',img:7},
+  ],
+  action: [
+    {title:'Iron Meridian',genre:'Action',img:3},
+    {title:'Blaze Protocol',genre:'Action · Thriller',img:4},
+    {title:'Dark Frequency',genre:'Sci-Fi Action',img:2},
+    {title:'Surge',genre:'Action',img:0},
+    {title:'Phantom Edge',genre:'Action',img:7},
+    {title:'Crossfire',genre:'Action · Drama',img:1},
+    {title:'The Enforcer',genre:'Crime Action',img:6},
+    {title:'Blackout',genre:'Action · Suspense',img:5},
+  ],
+  romance: [
+    {title:'When We Meet',genre:'Romance',img:9},
+    {title:'A Million Miles',genre:'Romance · Drama',img:5},
+    {title:'First Light',genre:'Romance',img:1},
+    {title:'Tender',genre:'Romance · Indie',img:6},
+    {title:'Closer',genre:'Romance · Drama',img:8},
+    {title:'Between Us',genre:'Romance',img:4},
+    {title:'The Promise',genre:'Drama · Romance',img:3},
+    {title:'Bloom',genre:'Romance',img:2},
+  ],
+  lifestyle: [
+    {title:'City Pulse',genre:'Reality · Lifestyle',img:7},
+    {title:'Natural High',genre:'Lifestyle · Doc',img:6},
+    {title:'Made in Nairobi',genre:'Documentary',img:0},
+    {title:'The Good Life',genre:'Reality',img:8},
+    {title:'Elevate',genre:'Lifestyle',img:5},
+    {title:'Ground Up',genre:'Documentary',img:3},
+    {title:'Daily Rituals',genre:'Lifestyle',img:9},
+    {title:'Raw Beauty',genre:'Reality · Lifestyle',img:2},
+  ],
+  recent: [
+    {title:'Neon Silence',genre:'Thriller',img:2},
+    {title:'Gold Dust',genre:'Drama',img:8},
+    {title:'Rewind',genre:'Sci-Fi',img:4},
+    {title:'Halcyon',genre:'Lifestyle',img:7},
+    {title:'Spark',genre:'Romance',img:9},
+    {title:'The Divide',genre:'Action',img:1},
+    {title:'Solace',genre:'Drama',img:6},
+    {title:'Ignition',genre:'Action · Thriller',img:5},
+  ],
+};
+
+/* ═══════════════════════════════════════════════════
+   BUILD CARD
+═══════════════════════════════════════════════════ */
+function buildCard(movie){
+  const div = document.createElement('div');
+  div.className = 'card';
+  div.dataset.title = movie.title.toLowerCase();
+  div.innerHTML = `
+    <div class="card-thumb">
+      <img src="${PLACEHOLDER_IMGS[movie.img]}" alt="${movie.title}" loading="lazy">
+      <div class="card-overlay">
+        <div class="play-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <span class="coming-badge">Coming Soon</span>
+    </div>
+    <div class="card-info">
+      <div class="card-title">${movie.title}</div>
+      <div class="card-meta">${movie.genre}</div>
+    </div>`;
+  return div;
+}
+
+function populateSlider(id, data){
+  const el = document.getElementById('slider-'+id);
+  if(!el) return;
+  data.forEach(m => el.appendChild(buildCard(m)));
+}
+
+/* ═══════════════════════════════════════════════════
+   ARROW SCROLL
+═══════════════════════════════════════════════════ */
+function scroll(btn, dir){
+  const wrap = btn.closest('.slider-wrap');
+  const slider = wrap.querySelector('.slider');
+  const cardW = slider.querySelector('.card')?.offsetWidth || 220;
+  slider.scrollBy({left: dir * (cardW + 12) * 3, behavior:'smooth'});
+}
+
+/* ═══════════════════════════════════════════════════
+   SEARCH
+═══════════════════════════════════════════════════ */
+const allMovies = Object.values(MOVIES).flat();
+
+function doSearch(q){
+  const section = document.getElementById('searchResultsSection');
+  const grid = document.getElementById('searchGrid');
+  const queryEl = document.getElementById('searchQuery');
+  const rows = document.querySelectorAll('.row, .originals');
+  q = q.trim().toLowerCase();
+
+  if(!q){
+    section.classList.remove('active');
+    rows.forEach(r=>r.style.display='');
+    return;
+  }
+
+  queryEl.textContent = q;
+  grid.innerHTML = '';
+  const results = allMovies.filter(m => m.title.toLowerCase().includes(q));
+
+  if(results.length){
+    results.forEach(m => grid.appendChild(buildCard(m)));
+  } else {
+    grid.innerHTML = '<p class="no-results">No titles found. Try another search.</p>';
+  }
+
+  section.classList.add('active');
+  rows.forEach(r=>r.style.display='none');
+}
+
+/* ═══════════════════════════════════════════════════
+   SEARCH TOGGLE
+═══════════════════════════════════════════════════ */
+const searchToggle = document.getElementById('searchToggle');
+const searchInput  = document.getElementById('searchInput');
+
+searchToggle.addEventListener('click',()=>{
+  const open = searchInput.classList.toggle('open');
+  searchToggle.setAttribute('aria-expanded', open);
+  if(open) searchInput.focus();
+  else { searchInput.value=''; doSearch(''); }
+});
+
+searchInput.addEventListener('input', e => doSearch(e.target.value));
+searchInput.addEventListener('keydown', e => {
+  if(e.key==='Escape'){ searchInput.value=''; searchInput.classList.remove('open'); doSearch(''); }
+});
+
+/* ═══════════════════════════════════════════════════
+   HAMBURGER
+═══════════════════════════════════════════════════ */
+const hamburger  = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click',()=>{
+  const open = hamburger.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', open);
+  mobileMenu.classList.toggle('open', open);
+});
+
+function closeMobile(){
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded','false');
+  mobileMenu.classList.remove('open');
+}
+
+/* ═══════════════════════════════════════════════════
+   TOUCH SWIPE (horizontal sliders)
+═══════════════════════════════════════════════════ */
+document.querySelectorAll('.slider').forEach(slider=>{
+  let startX, isDragging=false, scrollLeft;
+  slider.addEventListener('mousedown',e=>{
+    isDragging=true; startX=e.pageX-slider.offsetLeft; scrollLeft=slider.scrollLeft;
+    slider.style.cursor='grabbing';
+  });
+  slider.addEventListener('mouseleave',()=>{isDragging=false;slider.style.cursor=''});
+  slider.addEventListener('mouseup',()=>{isDragging=false;slider.style.cursor=''});
+  slider.addEventListener('mousemove',e=>{
+    if(!isDragging)return; e.preventDefault();
+    const x=e.pageX-slider.offsetLeft;
+    slider.scrollLeft=scrollLeft-(x-startX)*1.2;
+  });
+});
+
+/* ═══════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded',()=>{
+  populateSlider('trending', MOVIES.trending);
+  populateSlider('action',   MOVIES.action);
+  populateSlider('romance',  MOVIES.romance);
+  populateSlider('lifestyle',MOVIES.lifestyle);
+  populateSlider('recent',   MOVIES.recent);
+
+  // dismiss loader
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('hidden');
+  }, 1300);
+});
+</script>
+</body>
+</html>
